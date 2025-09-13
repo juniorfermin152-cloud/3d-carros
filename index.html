@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juego de Carros 3D - Niveles con Efectos</title>
+<style>
+body { margin: 0; overflow: hidden; background: #000; }
+canvas { display: block; }
+#ui {
+position: absolute; top: 10px; left: 10px;
+color: white; font-family: Arial, sans-serif; font-size: 20px;
+}
+#gameOver {
+position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+color: white; font-family: Arial, sans-serif; font-size: 30px;
+display: none; text-align: center;
+}
+#controls {
+position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+display: flex; gap: 10px;
+}
+.btn {
+background: rgba(255,255,255,0.3); border: 1px solid white;
+padding: 10px 20px; font-size: 18px; color: white; border-radius: 10px;
+user-select: none;
+}
+</style>
+</head>
+<body>
+<div id="ui">Puntos: 0 | Nivel: 1</div>
+<div id="gameOver"></div>
+<div id="controls">
+<div class="btn" id="leftBtn">⟵</div>
+<div class="btn" id="brakeBtn">⏸</div>
+<div class="btn" id="rightBtn">⟶</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+<script>
+let scene = new THREE.Scene();
+let camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+let renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+
+// Luz
+let light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(0, 50, 50);
+scene.add(light);
+
+
+// Carro del jugador
+let carGeometry = new THREE.BoxGeometry(1, 1, 2);
+let carMaterial = new THREE.MeshPhongMaterial({ color: 0x00ff00 });
+let car = new THREE.Mesh(carGeometry, carMaterial);
+car.position.set(0, 0.5, 5);
+scene.add(car);
+
+
+// Efectos de partículas
+let particles = [];
+function createParticles(){
+for(let i=0;i<50;i++){
+let geometry = new THREE.SphereGeometry(0.05,8,8);
+let material = new THREE.MeshBasicMaterial({ color: 0xffff00 });
+let p = new THREE.Mesh(geometry,material);
+p.position.copy(car.position);
+p.velocity = new THREE.Vector3(
+(Math.random()-0.5)*0.5,
+Math.random()*0.5,
+(Math.random()-0.5)*0.5
+);
+</html>
